@@ -1,0 +1,20 @@
+{
+  "name": "subq-snap",
+  "version": "1.0.0",
+  "description": "Small local decision service, CLI and MCP server for the SubQ Snap Decisions API. A fast companion for Claude Code.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "snap": "cli.js",
+    "subq-snap-mcp": "mcp.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "node --test test/live.test.js"
+  }
+}
