@@ -1,0 +1,25 @@
+[Unit]
+Description=subq-snap local decision service (SubQ Snap Decisions API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=subq
+Group=subq
+WorkingDirectory=/opt/subq-snap
+EnvironmentFile=/etc/subq-snap.env
+ExecStart=/usr/bin/node /opt/subq-snap/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+# Light hardening. Keeps the memory use small on the shared server.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target
